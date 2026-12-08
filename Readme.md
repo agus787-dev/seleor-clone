@@ -225,7 +225,7 @@ docker run --rm -i mongo:7 mongorestore --uri "mongodb+srv://USER:PASS@cluster..
 ### 3. Client project
 
 - **Root Directory:** `client`
-- **Framework Preset:** Next.js. `client/.npmrc` sets `legacy-peer-deps`, so installs succeed.
+- **Framework Preset:** Next.js. `client/vercel.json` sets it explicitly, because a project created with the Vercel CLI defaults to "Other" and then fails at runtime. `client/.npmrc` sets `legacy-peer-deps`, so installs succeed.
 - **Environment variables:**
   - `NEXT_PUBLIC_SERVER_URL`: the server's Vercel URL, with no trailing slash
   - `JWT_SECRET`: the same value as on the server
